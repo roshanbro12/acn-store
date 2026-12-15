@@ -11,6 +11,9 @@
 3. Import `database/install.sql` in phpMyAdmin or MySQL.
 4. Open the project in a browser.
 
+## Upgrade an existing installation
+If the original ACN STORE database is already installed, back it up and run `database/upgrade_content_manager.sql` once. Do not run it repeatedly unless you have checked the migration first.
+
 ## Create the first administrator
 Generate a password hash on your local machine:
 
@@ -30,8 +33,13 @@ Open `/admin/login.php` and sign in. Do not use the example password as your rea
 ## Main areas
 - Storefront: `/index.php`
 - Admin panel: `/admin/login.php`
+- Products and prices: `/admin/products.php`
+- Banners and store settings: `/admin/content.php`
 - Developer mode: `/developer/index.php` (admin login required)
 - Order tracking: `/track.php`
+
+## Content manager
+Admins can add, edit, show, hide, and delete homepage banners using public HTTPS image URLs. Recommended banner size is 1600 × 600 (8:3). Store tagline, WhatsApp number, support email, payment instructions, and homepage announcement are editable in the admin panel. The current banner manager uses image URLs; direct image-file uploads are not yet included.
 
 ## Important production checklist
 - Set `APP_ENV=production`, `APP_DEBUG=false`, and `SESSION_SECURE=true` when HTTPS is enabled.
@@ -44,4 +52,4 @@ Open `/admin/login.php` and sign in. Do not use the example password as your rea
 - Test all supplier calls in sandbox first. This starter intentionally does not send real supplier requests.
 
 ## Current scope
-This is an initial functional foundation: storefront, order request capture, tracking, admin authentication, product/price editing, order status management, developer dashboard, and database schema. Payment gateway and supplier-specific adapters, image upload workflow, advanced roles, and automated fulfillment require provider details and further implementation/testing.
+The foundation includes storefront, order capture and tracking, admin authentication, product and price editing, order status management, homepage banner and store settings management, and a developer dashboard. Payment gateway and supplier-specific adapters, image-file upload workflow, advanced staff roles, and automated fulfillment still require provider details and further implementation/testing.
