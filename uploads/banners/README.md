@@ -1,0 +1,1 @@
+Banner images uploaded from the admin panel are stored here. The directory is created automatically if missing. Only JPG, PNG and WebP uploads are accepted; PHP/script execution is denied by .htaccess. Do not store private files here.
