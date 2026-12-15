@@ -1,5 +1,6 @@
 <?php
 require_once dirname(__DIR__).'/includes/functions.php';admin_required();verify_csrf();
+$message='';
 $allowed=['store_tagline','whatsapp_number','support_email','payment_instructions','announcement'];
 if($_SERVER['REQUEST_METHOD']==='POST'){
  $action=$_POST['action']??'';
@@ -16,11 +17,11 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
    else{$tmp=(string)$file['tmp_name'];$info=@getimagesize($tmp);$mime=(new finfo(FILEINFO_MIME_TYPE))->file($tmp);$extensions=['image/jpeg'=>'jpg','image/png'=>'png','image/webp'=>'webp'];
     if(!$info||!isset($extensions[$mime])){$uploadError='Only valid JPG, PNG, and WebP image files are allowed.';}
     else{$dir=dirname(__DIR__).'/uploads/banners';if(!is_dir($dir)&&!mkdir($dir,0755,true)&&!is_dir($dir))$uploadError='Could not create the banner upload folder.';
-     else{$filename=bin2hex(random_bytes(16)).'.'.$extensions[$mime];if(move_uploaded_file($tmp,$dir.'/'.$filename))$image='/uploads/banners/'.$filename;else $uploadError='Could not save the uploaded banner.';}
+     else{$filename=bin2hex(random_bytes(16)).'.'.$extensions[$mime];if(move_uploaded_file($tmp,$dir.'/'.$filename))$image=rtrim((string)(parse_url(APP_URL,PHP_URL_PATH)?:''),'/').'/uploads/banners/'.$filename;else $uploadError='Could not save the uploaded banner.';}
     }
    }
   }
-  $validImage=(str_starts_with($image,'/uploads/banners/')&&!str_contains($image,'..'))||(filter_var($image,FILTER_VALIDATE_URL)&&str_starts_with(strtolower($image),'https://'));
+  $localPrefix=rtrim((string)(parse_url(APP_URL,PHP_URL_PATH)?:''),'/').'/uploads/banners/';$validImage=(str_starts_with($image,$localPrefix)&&!str_contains($image,'..'))||(filter_var($image,FILTER_VALIDATE_URL)&&str_starts_with(strtolower($image),'https://'));
   $validLink=$link===''||(filter_var($link,FILTER_VALIDATE_URL)&&str_starts_with(strtolower($link),'https://'))||(str_starts_with($link,'/')&&!str_starts_with($link,'//'));
   if($uploadError===''){$message=$title!==''&&$validImage&&$validLink?'': 'Please enter a title, a valid image URL or upload, and a valid link.';}
   else $message=$uploadError;
