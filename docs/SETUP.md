@@ -41,6 +41,22 @@ Open `/admin/login.php` and sign in. Do not use the example password as your rea
 ## Content manager
 Admins can add, edit, show, hide, and delete homepage banners using public HTTPS image URLs. Recommended banner size is 1600 × 600 (8:3). Store tagline, WhatsApp number, support email, payment instructions, and homepage announcement are editable in the admin panel. The current banner manager uses image URLs; direct image-file uploads are not yet included.
 
+## Banner image uploads
+The admin banner manager accepts JPG, PNG, and WebP images up to 5 MB. Uploads are stored under `uploads/banners`; Apache rules block script execution in that folder. Ensure the web server can create/write this directory and keep it non-executable.
+
+## eSewa and Khalti checkout setup
+1. Back up the database. For an existing installation, run `database/upgrade_payments.sql` once. Fresh installs include these tables in `database/install.sql`.
+2. Enable PHP cURL and ensure outbound HTTPS requests are allowed.
+3. Obtain your own merchant credentials from eSewa and Khalti. Never use sample credentials or someone else's keys.
+4. Set the following in the server-only `.env` file:
+   - eSewa: `ESEWA_MODE=test`, `ESEWA_PRODUCT_CODE`, `ESEWA_SECRET_KEY`
+   - Khalti: `KHALTI_MODE=test`, `KHALTI_SECRET_KEY`
+5. Test with each provider's sandbox account, then switch the mode and credentials only after merchant approval and production testing.
+
+The application verifies eSewa's signed callback and then checks eSewa's status API. Khalti's browser return is not trusted by itself; the server calls Khalti's lookup API and checks the payment reference and paisa amount. Only a verified payment marks an order as paid. A verified order is added to the fulfillment queue.
+
+**Automatic supplier delivery is not active yet.** The queue is only a safe hand-off point. A supplier-specific adapter, supplier documentation/credentials, idempotency handling, retry policy, and end-to-end tests are still required before a worker can send a top-up.
+
 ## Important production checklist
 - Set `APP_ENV=production`, `APP_DEBUG=false`, and `SESSION_SECURE=true` when HTTPS is enabled.
 - Keep `.env` out of Git and restrict filesystem permissions.
