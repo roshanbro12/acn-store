@@ -2,3 +2,6 @@
 
 /* Homepage banner manager */
 .banner-stack{display:grid;gap:16px;margin:24px 0}.hero-banner{position:relative;overflow:hidden;border-radius:18px;min-height:150px;background:#111}.hero-banner img{display:block;width:100%;aspect-ratio:8/3;object-fit:cover}.banner-caption{position:absolute;left:5%;bottom:12%;max-width:70%;text-shadow:0 2px 12px #000}.banner-caption h2{font-size:clamp(1.3rem,4vw,2.6rem);margin:0}.banner-caption p{margin:6px 0 0}.banner-hit{position:absolute;inset:0}
+
+/* Payment method choices */
+.payment-choice{display:flex;align-items:center;gap:10px;padding:12px 14px;margin:8px 0;border:1px solid var(--line);border-radius:10px;cursor:pointer}.payment-choice input{width:auto}
