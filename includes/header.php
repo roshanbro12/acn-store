@@ -1,0 +1,3 @@
+<?php require_once __DIR__ . '/functions.php'; ?>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= e($pageTitle ?? APP_NAME) ?></title><link rel="stylesheet" href="<?= APP_URL ?>/assets/style.css"></head><body>
+<header class="topbar"><a class="brand" href="<?= APP_URL ?>/index.php"><span class="brand-mark">ACN</span><span>ACN STORE<small>GAMING TOP-UP STORE</small></span></a><nav><a href="<?= APP_URL ?>/index.php">Home</a><a href="<?= APP_URL ?>/index.php#products">Products</a><a href="<?= APP_URL ?>/track.php">Track order</a><a class="nav-admin" href="<?= APP_URL ?>/admin/login.php">Admin</a></nav></header><main class="container">
