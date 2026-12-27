@@ -76,3 +76,10 @@
 
 ## Existing ACN STORE catalog baseline
 Use the latest user-provided catalog and pricing as seed data only after owner review. Product prices must remain editable in the admin panel. Do not invent supplier cost, profit, or availability.
+
+
+## Approved visual direction
+- Owner selected **Dark Gaming Premium** for ACN STORE 2.0.
+- Visual system: deep navy/black surfaces, restrained purple highlights, readable light text, premium product cards, responsive mobile layout.
+- Keep checkout clarity and accessibility ahead of decorative effects.
+- Shared stylesheet `assets/style.css` updated on the enterprise branch. Existing storefront PHP routes and database-backed catalog remain in place.
